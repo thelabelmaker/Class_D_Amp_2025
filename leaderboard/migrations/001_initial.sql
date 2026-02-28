@@ -1,0 +1,39 @@
+-- =============================================================
+-- Migration 001 — Initial leaderboard schema
+-- Applied: 2026-02-28
+-- =============================================================
+-- Summary of changes
+-- ------------------
+-- 1. Created `users` table.
+--    - Columns: id (PK), username (UNIQUE TEXT), avatar_url (TEXT),
+--      created_at (INTEGER / Unix epoch).
+--    - Unique index on `username` for O(log n) look-ups.
+--
+-- 2. Created `scores` table.
+--    - Columns: id (PK), user_id (FK → users.id), points (INTEGER ≥ 0),
+--      category (TEXT), achieved_at (INTEGER / Unix epoch).
+--    - FK cascade delete keeps orphaned scores from accumulating.
+--    - Composite index (user_id, achieved_at, points) covers the
+--      leaderboard aggregation query:
+--        SELECT user_id, SUM(points)
+--        FROM scores
+--        WHERE achieved_at BETWEEN :start AND :end
+--        GROUP BY user_id
+--        ORDER BY SUM(points) DESC
+--        LIMIT :limit OFFSET :offset
+--      With this index SQLite can satisfy the WHERE + GROUP BY
+--      without a separate sort pass on most read paths.
+--    - Additional index on `achieved_at` alone supports fast
+--      time-window scans when the user_id filter is absent.
+--
+-- Performance notes
+-- -----------------
+-- * WAL journal mode is enabled at connection time (schema.sql),
+--   allowing concurrent readers during write operations.
+-- * Foreign-key enforcement is enabled at connection time.
+-- * All timestamp columns use INTEGER (Unix epoch) rather than TEXT
+--   so range comparisons avoid string-to-date casting overhead.
+-- =============================================================
+
+-- (The DDL itself lives in schema.sql; this file documents the
+--  rationale and serves as the authoritative migration record.)
