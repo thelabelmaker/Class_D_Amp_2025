@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard — Class D Amp 2025</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo">⚡</span>
+      <h1>Class D Amp 2025 — Leaderboard</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls -->
+    <div class="controls">
+      <div class="interval-tabs" role="tablist" aria-label="Time interval">
+        <button class="tab active" data-interval="all"     role="tab">All Time</button>
+        <button class="tab"        data-interval="monthly" role="tab">Monthly</button>
+        <button class="tab"        data-interval="weekly"  role="tab">Weekly</button>
+        <button class="tab"        data-interval="daily"   role="tab">Daily</button>
+      </div>
+    </div>
+
+    <!-- Leaderboard table -->
+    <section class="leaderboard-wrap" aria-live="polite">
+      <table class="leaderboard-table" aria-label="Leaderboard">
+        <thead>
+          <tr>
+            <th class="col-rank">Rank</th>
+            <th class="col-user">User</th>
+            <th class="col-score">Score</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <!-- Rows injected by app.js -->
+        </tbody>
+      </table>
+      <div id="empty-msg" class="empty-msg hidden">No entries yet.</div>
+      <div id="error-msg" class="error-msg hidden"></div>
+    </section>
+
+    <!-- Pagination -->
+    <nav class="pagination" id="pagination" aria-label="Leaderboard pagination">
+      <button id="btn-prev" class="btn-page" disabled>&#8592; Prev</button>
+      <span id="page-info" class="page-info"></span>
+      <button id="btn-next" class="btn-page" disabled>Next &#8594;</button>
+    </nav>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
